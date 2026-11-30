@@ -28,13 +28,14 @@ O projeto Supabase já foi configurado. O script SQL original deve conter o e-ma
 - Painel do professor: `.../admin.html`
 
 ## Cálculo
-- Autoavaliação dos critérios: média dos sete itens × 0,42.
-- Nota global: nota global × 0,08.
-- Parcela do estudante: soma dos dois resultados (máximo 50 pontos).
-- Parcela do professor: nota do professor × 0,50.
+- Cada um dos sete critérios contribui com sua nota × 0,06 (total máximo de 42 pontos).
+- Nota global do estudante: nota global × 0,08 (máximo de 8 pontos).
+- Parcela do estudante: soma direta dos sete critérios ponderados com a nota global (máximo 50 pontos).
+- Parcela do professor: nota do professor × 0,50 (máximo 50 pontos).
 - Nota final (0 a 1): (parcela do estudante + parcela do professor) ÷ 100.
+- A média dos sete critérios é apenas informativa e não entra no cálculo da pontuação.
 
-Exemplo: média dos critérios 80%, nota global 90% e nota do professor 85%. Resultado: (80×0,42 + 90×0,08 + 85×0,50) ÷ 100 = 0,833.
+Exemplo: critérios 100, 80, 100, 90, 100, 90 e 100; nota global 80%; nota do professor 50%. Critérios: 39,6 pontos; global: 6,4; estudante: 46,0; professor: 25,0. Nota final: 0,710.
 
 ## Observações
 - Não há validação de identidade nem bloqueio de envios duplicados; o painel sinaliza matrícula ou e-mail repetido.
