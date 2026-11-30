@@ -47,9 +47,12 @@
   function updateResult(){
     const global = $("global-score").value;
     if(average===null || global===""){ $("result-card").hidden=true; return; }
-    const points = average*0.42 + Number(global)*0.08;
+    const scores = criteria.map((_,i)=>Number($("score-"+i).value));
+    const criteriaPoints = scores.reduce((sum,score)=>sum+score*0.06,0);
+    const globalPoints = Number(global)*0.08;
+    const points = criteriaPoints + globalPoints;
     $("student-result").textContent = points.toFixed(2).replace(".",",")+" / 50";
-    $("result-explain").textContent = `Critérios: ${(average*0.42).toFixed(2).replace(".",",")} pontos · Nota global: ${(Number(global)*0.08).toFixed(2).replace(".",",")} pontos.`;
+    $("result-explain").textContent = `Critérios (soma dos sete × 6%): ${criteriaPoints.toFixed(2).replace(".",",")} pontos · Nota global (× 8%): ${globalPoints.toFixed(2).replace(".",",")} pontos.`;
     $("result-card").hidden=false;
   }
   $("global-score").addEventListener("change",updateResult);
@@ -60,7 +63,8 @@
     const scores=criteria.map((_,i)=>Number($("score-"+i).value));
     if(scores.some(v=>!Number.isFinite(v)) || average===null) return;
     const global=Number($("global-score").value);
-    const studentPoints=Number((average*0.42+global*0.08).toFixed(4));
+    const criteriaPoints=scores.reduce((sum,score)=>sum+score*0.06,0);
+    const studentPoints=Number((criteriaPoints+global*0.08).toFixed(3));
     const payload={class_code:classCode,class_label:selectedClass.label,full_name:$("full-name").value.trim(),enrollment:$("enrollment").value.trim(),email:$("email").value.trim().toLowerCase(),criteria_scores:scores,criteria_average:Number(average.toFixed(4)),global_score:global,student_points:studentPoints};
     btn.disabled=true; btn.textContent="Enviando…"; msg.textContent="";
     const {error}=await client.from("attitudinal_assessments").insert(payload);
