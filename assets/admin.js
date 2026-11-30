@@ -32,9 +32,11 @@
     const tbody=$("rows");tbody.innerHTML="";
     visible.forEach(r=>{
       const tr=document.createElement("tr");if(dups.has(r.id))tr.classList.add("duplicate");
-      const final=r.teacher_score===null||r.teacher_score===undefined?null:(r.student_points+Number(r.teacher_score)*0.5)/100;
+      const criteriaPoints=(r.criteria_scores||[]).reduce((sum,score)=>sum+Number(score)*0.06,0);
+      const studentPoints=criteriaPoints+Number(r.global_score)*0.08;
+      const final=r.teacher_score===null||r.teacher_score===undefined?null:(studentPoints+Number(r.teacher_score)*0.5)/100;
       const date=new Date(r.created_at).toLocaleString("pt-BR");
-      tr.innerHTML=`<td><b>${esc(r.full_name)}</b>${dups.has(r.id)?'<span class="flag">Possível duplicidade</span>':''}<small>${esc(r.enrollment)} · ${esc(r.email)}</small></td><td>${labels[r.class_code]||esc(r.class_label)}</td><td>${Number(r.criteria_average).toFixed(1)}%</td><td>${r.global_score}%</td><td><b>${Number(r.student_points).toFixed(2)}</b> / 50</td><td><input class="teacher-input" type="number" min="0" max="100" step="1" value="${r.teacher_score??""}" placeholder="0–100" aria-label="Nota do professor para ${esc(r.full_name)}"><button class="button tiny save-score" data-id="${r.id}">Salvar</button></td><td class="final-cell">${final===null?"Pendente":final.toFixed(3).replace(".",",")}</td><td>${date}</td>`;
+      tr.innerHTML=`<td><b>${esc(r.full_name)}</b>${dups.has(r.id)?'<span class="flag">Possível duplicidade</span>':''}<small>${esc(r.enrollment)} · ${esc(r.email)}</small></td><td>${labels[r.class_code]||esc(r.class_label)}</td><td>${Number(r.criteria_average).toFixed(2)}%</td><td>${r.global_score}%</td><td><b>${studentPoints.toFixed(2)}</b> / 50</td><td><input class="teacher-input" type="number" min="0" max="100" step="1" value="${r.teacher_score??""}" placeholder="0–100" aria-label="Nota do professor para ${esc(r.full_name)}"><button class="button tiny save-score" data-id="${r.id}">Salvar</button></td><td class="final-cell">${final===null?"Pendente":final.toFixed(3).replace(".",",")}</td><td>${date}</td>`;
       tbody.append(tr);
     });
     tbody.querySelectorAll(".save-score").forEach(btn=>btn.addEventListener("click",()=>saveTeacherScore(btn)));
@@ -48,7 +50,7 @@
   }
   $("export-btn").addEventListener("click",()=>{
     const headers=["ID","Turma","Nome completo","Matrícula","E-mail","Critério 1","Critério 2","Critério 3","Critério 4","Critério 5","Critério 6","Critério 7","Média critérios","Nota global","Autoavaliação (50)","Nota professor (0-100)","Nota final (0-1)","Data do envio"];
-    const lines=[headers,...records.map(r=>[r.id,r.class_label,r.full_name,r.enrollment,r.email,...(r.criteria_scores||[]),r.criteria_average,r.global_score,r.student_points,r.teacher_score??"",r.teacher_score==null?"":((r.student_points+Number(r.teacher_score)*.5)/100).toFixed(4),r.created_at])];
+    const lines=[headers,...records.map(r=>[r.id,r.class_label,r.full_name,r.enrollment,r.email,...(r.criteria_scores||[]),r.criteria_average,r.global_score,r.student_points,r.teacher_score??"",r.teacher_score==null?"":((((r.criteria_scores||[]).reduce((sum,score)=>sum+Number(score)*.06,0)+Number(r.global_score)*.08)+Number(r.teacher_score)*.5)/100).toFixed(4),r.created_at])];
     const csv="\uFEFF"+lines.map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(";")).join("\r\n");
     const a=document.createElement("a"),url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8;"}));a.href=url;a.download="avaliacoes_atitudinais.csv";a.click();URL.revokeObjectURL(url);
   });
