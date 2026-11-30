@@ -29,7 +29,9 @@ with check ((auth.jwt() ->> 'email') = 'SUBSTITUA_PELO_SEU_EMAIL');
 create or replace function public.calculate_attitudinal_scores() returns trigger language plpgsql as $$
 begin
  new.criteria_average := (select avg(score)::numeric(6,2) from unnest(new.criteria_scores) as score);
- new.student_points := round((new.criteria_average * 0.42 + new.global_score * 0.08)::numeric,3);
+ -- Soma ponderada exata: cada critério vale 6 pontos percentuais; a nota global vale 8.
+ -- Não utilizar a média arredondada como base do cálculo da pontuação.
+ new.student_points := round(((select sum(score)::numeric from unnest(new.criteria_scores) as score) * 0.06 + new.global_score * 0.08)::numeric,3);
  new.teacher_score := null; return new;
 end; $$;
 drop trigger if exists trg_calculate_attitudinal_scores on public.attitudinal_assessments;
