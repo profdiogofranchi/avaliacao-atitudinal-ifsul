@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Painel do professor · Avaliação Atitudinal</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/config.js"></script>
+  <script defer src="assets/admin.js"></script>
+</head>
+<body><main class="shell wide">
+<header class="brand"><span class="brand-mark">A</span><div><strong>Painel do professor</strong><small>Avaliação atitudinal · Administração</small></div></header>
+<section class="panel" id="login-panel"><div class="eyebrow">ACESSO RESTRITO</div><h1>Entrar</h1><p class="muted">Utilize o e-mail e a senha cadastrados na autenticação do Supabase.</p>
+<form id="login-form"><div class="field"><label for="admin-email">E-mail</label><input id="admin-email" type="email" required></div><div class="field"><label for="admin-password">Senha</label><input id="admin-password" type="password" required></div><button class="button primary full">Acessar painel</button><p class="form-message" id="login-message"></p></form></section>
+<section class="panel" id="dashboard" hidden><div class="dashboard-head"><div><div class="eyebrow">VISÃO GERAL</div><h1>Envios recebidos</h1></div><button class="button secondary" id="logout-btn">Sair</button></div>
+<p class="muted">Atribua sua nota de 0 a 100% para cada estudante. O sistema calcula a nota definitiva sobre 1,0 ponto.</p>
+<div class="toolbar"><select id="class-filter"><option value="">Todas as turmas</option><option value="controle-manha">Controle · 4º manhã</option><option value="controle-tarde">Controle · 4º tarde</option><option value="intro-manha">Introdução · 1º manhã</option></select><input id="search" placeholder="Buscar nome, matrícula ou e-mail"><button class="button secondary" id="refresh-btn">Atualizar</button><button class="button secondary" id="export-btn">Exportar CSV</button></div>
+<div class="stats" id="stats"></div><div class="table-wrap"><table><thead><tr><th>Estudante</th><th>Turma</th><th>Média critérios</th><th>Nota global</th><th>Autoavaliação / 50</th><th>Sua nota / 100</th><th>Nota final / 1,0</th><th>Envio</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="small muted">Envios com matrícula ou e-mail repetido serão sinalizados para conferência. Os registros originais são preservados.</p><p class="form-message" id="dashboard-message"></p></section>
+<footer>IFSUL · Avaliação atitudinal</footer></main></body></html>
