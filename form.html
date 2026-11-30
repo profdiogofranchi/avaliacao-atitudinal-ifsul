@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Autoavaliação · Avaliação Atitudinal</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/config.js"></script>
+  <script defer src="assets/form.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="brand"><a class="brand-mark" href="index.html">A</a><div><strong>Avaliação Atitudinal</strong><small id="class-label">Carregando turma…</small></div></header>
+    <div class="progress"><span id="progress-bar"></span></div>
+    <section class="panel" id="form-panel">
+      <div class="eyebrow">AUTOAVALIAÇÃO · ETAPA 1 DE 3</div>
+      <h1>Identificação</h1>
+      <p class="muted">Informe seus dados corretamente. Eles serão utilizados para identificar e organizar os envios.</p>
+      <form id="assessment-form">
+        <div class="field"><label for="full-name">Nome completo</label><input id="full-name" name="full_name" autocomplete="name" required maxlength="140" placeholder="Digite seu nome completo"></div>
+        <div class="field"><label for="enrollment">Matrícula</label><input id="enrollment" name="enrollment" required maxlength="40" placeholder="Sua matrícula"></div>
+        <div class="field"><label for="email">E-mail</label><input id="email" name="email" type="email" required maxlength="160" autocomplete="email" placeholder="seu@email.com"></div>
+        <div class="divider"></div><div class="eyebrow">ETAPA 2 DE 3</div><h2>Autoavaliação por critérios</h2>
+        <p class="muted">Em cada item, escolha uma nota de 0% a 100%, em intervalos de 10%. Considere seu comportamento ao longo de todo o semestre.</p>
+        <div id="criteria"></div>
+        <div class="notice"><b>Como interpretar a escala</b><br>0% = Não demonstrou · 10% a 40% = Raramente demonstrou · 50% = Demonstrou parcialmente · 60% a 90% = Demonstrou na maior parte do tempo · 100% = Demonstrou consistentemente.</div>
+        <div class="average-card" id="average-card" hidden><span class="eyebrow">MÉDIA DOS SETE CRITÉRIOS</span><strong id="average-value">—</strong><small>Esta média compõe 42% da autoavaliação.</small></div>
+        <div class="divider"></div><div class="eyebrow">ETAPA 3 DE 3</div><h2>Nota global</h2>
+        <p class="muted">Agora que você visualizou sua média, atribua uma nota global ao seu desempenho atitudinal durante o semestre. Considere se essa nota representa adequadamente sua postura como estudante.</p>
+        <div class="field"><label for="global-score">Sua nota global</label><select id="global-score" required><option value="">Selecione uma nota</option></select></div>
+        <div class="result-card" id="result-card" hidden><span class="eyebrow">RESULTADO DA SUA AUTOAVALIAÇÃO</span><strong id="student-result">—</strong><small>de 50 pontos possíveis</small><p id="result-explain" class="muted"></p><p class="small muted">A outra metade da avaliação será atribuída pelo professor. Esta ainda não é a nota definitiva da avaliação atitudinal.</p></div>
+        <label class="checkline"><input id="truthful" type="checkbox" required><span>Declaro que respondi com sinceridade e que esta autoavaliação representa minha percepção sobre meu desempenho durante o semestre.</span></label>
+        <button class="button primary full" id="submit-btn" type="submit">Enviar autoavaliação</button><p class="form-message" id="form-message" role="status"></p>
+      </form>
+    </section>
+    <section class="panel success-panel" id="success-panel" hidden><div class="success-icon">✓</div><h1>Autoavaliação registrada!</h1><p class="muted">Suas respostas foram armazenadas. Você pode fechar esta página.</p><div class="result-card"><span class="eyebrow">SUA PARCELA DE AUTOAVALIAÇÃO</span><strong id="saved-result">—</strong><small>de 50 pontos possíveis</small></div><p class="small muted">Guarde esta informação. A nota definitiva dependerá também da avaliação do professor.</p></section>
+    <footer>IFSUL · Avaliação atitudinal</footer>
+  </main>
+</body></html>
